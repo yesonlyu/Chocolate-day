@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff6ea;
+    text-align: center;
+  }
+
+  .page {
+    display: none;
+    padding: 40px 20px;
+  }
+
+  .active {
+    display: block;
+  }
+
+  h1 {
+    color: #5a2d0c;
+  }
+
+  .chocolate {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 10px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .piece {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(#7b3f00, #5a2d0c);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .piece.eaten {
+    visibility: hidden;
+  }
+
+  .sentence {
+    margin-top: 25px;
+    font-size: 20px;
+    min-height: 60px;
+    color: #3b1f0e;
+    font-weight: bold;
+  }
+
+  button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #7b3f00;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Happy Chocolate Day Khushi 🍫</h1>
+  <p>Click the chocolate… slowly 😌</p>
+
+  <div class="chocolate" onclick="eatChocolate()">
+    <div class="piece"></div><div class="piece"></div><div class="piece"></div><div class="piece"></div>
+    <div class="piece"></div><div class="piece"></div><div class="piece"></div><div class="piece"></div>
+  </div>
+
+  <div class="sentence" id="sentence"></div>
+
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h1>Chocolate tastes better…</h1>
+  <p>When it’s shared with someone special 🍫</p>
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h1>For You, Khushi ❤️</h1>
+  <p>
+    This is not about chocolate.<br>
+    It’s about what I feel when I look at you.
+  </p>
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h1>One Honest Line</h1>
+  <p>
+    I notice things.<br>
+    Especially the ones that make you… you.
+  </p>
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h1>Happy Chocolate Day 🍫</h1>
+  <p>
+    Stay sweet.<br>
+    Stay real.<br><br>
+    — <b>Rohit</b>
+  </p>
+</div>
+
+<script>
+  const words = [
+    "khushi",
+    "you",
+    "have",
+    "got",
+    "the",
+    "most",
+    "beautiful",
+    "eyes",
+    "i",
+    "have",
+    "ever",
+    "seen",
+    "Happy",
+    "Chocolate",
+    "Day",
+    "🍫"
+  ];
+
+  let wordIndex = 0;
+  const pieces = document.querySelectorAll('.piece');
+  const sentenceBox = document.getElementById("sentence");
+
+  function eatChocolate() {
+    if (wordIndex < pieces.length) {
+      pieces[wordIndex].classList.add("eaten");
+      sentenceBox.innerText += words[wordIndex] + " ";
+      wordIndex++;
+    }
+  }
+
+  let currentPage = 0;
+  const pages = document.querySelectorAll(".page");
+
+  function nextPage() {
+    pages[currentPage].classList.remove("active");
+    currentPage++;
+    pages[currentPage].classList.add("active");
+  }
+</script>
+
+</body>
+</html>
